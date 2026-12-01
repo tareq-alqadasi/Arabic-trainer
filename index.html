@@ -134,8 +134,6 @@ button{font-family:inherit}
 .titlebtn{background:none;border:none;font-family:inherit;font-weight:800;font-size:19px;letter-spacing:-.4px;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 0;flex:1;min-width:0;text-align:left}
 .titlebtn .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .caret{font-size:14px;color:var(--ink3);transition:transform .15s}
-.titlebtn{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:6px 12px;background:var(--card,#fff)}
-.titlebtn .caret{color:var(--accent,var(--green));font-size:16px;font-weight:800}
 .titlebtn.open .caret{transform:rotate(180deg)}
 .dd{position:absolute;top:100%;left:12px;right:12px;max-width:340px;background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;z-index:40}
 .ddrow{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
@@ -551,52 +549,17 @@ html[dir=rtl] .deck-meta{text-align:start}
 .obhint b{font-size:22px}
 .iconbtn.obpulse{background:var(--green-l);color:var(--green-t);border-radius:10px;padding:4px 10px;animation:obpulse 1.2s ease-in-out infinite}
 @keyframes obpulse{50%{transform:scale(1.18)}}
-.lgx{border:2px solid var(--line);border-radius:var(--r);padding:12px;margin:10px 0 14px;background:var(--card,#fff)}
-.lgx h4{margin:0 0 4px;font-size:15px}
-.lgx .lgxp{font-size:13px;line-height:1.5;margin:0 0 10px;color:var(--ink2)}
-.lgx .lgxrow{margin:8px 0}
-.lgx .lgxlab{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin-bottom:6px}
-.lgx .lgxlab .obn{position:static;flex-shrink:0}
-.lgx .lgxchips{display:flex;gap:6px;flex-wrap:wrap}
-.lgx .lgxchips button{font:inherit;font-weight:800;font-size:13px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:6px 10px;background:var(--card,#fff);color:var(--ink);cursor:pointer;min-height:36px}
-.lgx .lgxchips button.on{border-color:var(--green);background:var(--green-l);color:var(--green-t)}
-.lgx .lgxchips button[disabled]{opacity:.4;cursor:not-allowed}
-.lgx .lgxcard{border:2px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px;background:var(--bg2,#f7f7f7)}
-.lgx .lgxtag{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
-.lgx .lgxt{font-size:24px;font-weight:700;direction:rtl;text-align:center;line-height:1.5}
-.lgxline{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 8px;border-radius:12px;border:2px dashed var(--line)}
-.lgxline.a{border:2px solid var(--green);background:var(--green-l);font-size:19px;font-weight:700}
-.lgxline.b{border:2px solid var(--blue,#1cb0f6);font-size:15px;font-weight:600;color:var(--ink2)}
-.lgxline.none{font-size:13px;color:var(--ink3);font-weight:700}
-.lgxline .obn{position:static;flex-shrink:0}
-.lgxline.b .obn{background:var(--blue,#1cb0f6)}
-.lgxline span{flex:1;text-align:start}
-.lgx .lgxk{font-size:19px;font-weight:700;line-height:1.4;margin-top:8px;text-align:center}
-.lgx .lgxs{font-size:15px;font-weight:600;color:var(--ink2);line-height:1.4;margin-top:4px;text-align:center}
-.lgx .lgxnote{font-size:12px;line-height:1.5;margin-top:10px;color:var(--ink3);font-weight:700}
-.lgx .lgxmap{display:flex;gap:6px;align-items:stretch;margin:6px 0 10px}
-.lgx .lgxmap div{flex:1;border:2px dashed var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;font-weight:800;line-height:1.4}
-.lgx .lgxmap b{display:block;font-size:20px}
 #tourLayer{position:fixed;inset:0;z-index:300}
 #tourLayer .tourshade{position:absolute;inset:0}
 #tourLayer .tourring{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,24,10,.74);outline:6px solid rgba(255,255,255,.45);transition:all .25s ease;pointer-events:none}
 #tourLayer.guide{pointer-events:none}
 #tourLayer.guide .tourring{box-shadow:0 0 0 9999px rgba(10,24,10,.45)}
-#tourLayer.guide .tourtip{pointer-events:auto;padding:12px 14px;max-height:none;overflow:visible;overflow-wrap:anywhere}
-@media (max-height:480px){#tourLayer.guide .tourtip{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}}
-#tourLayer.guide .gpanel{position:absolute;left:12px;right:12px;top:12px;bottom:140px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;pointer-events:auto;background:var(--card,#fff);color:var(--ink,#111);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#tourLayer.guide .gpanel h4{margin:0 0 4px;font-size:16px}
-#tourLayer.guide .gpanel .lgxp{font-size:13px;line-height:1.5;margin:0 0 10px}
-#tourLayer.guide .thead{display:flex;align-items:flex-start;gap:8px}
-#tourLayer.guide .thead .tt{flex:1;min-width:0}
-#tourLayer.guide .tprog{height:6px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;margin:6px 0 10px}
-#tourLayer.guide .tprog i{display:block;height:100%;background:#fff;border-radius:3px;transition:width .25s}
-#tourLayer.guide .tcount{flex:1;text-align:center;font-weight:800;font-size:13px;opacity:.9}
+#tourLayer.guide .tourtip{pointer-events:auto;padding:12px 14px;max-height:46vh;overflow:auto}
 #tourLayer.guide .tt{font-size:15px}
 #tourLayer.guide .td{font-size:14px;line-height:1.4;margin:6px 0}
 #tourLayer.guide .tact{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
-#tourLayer.guide .tourtip.min .td,#tourLayer.guide .tourtip.min .tact,#tourLayer.guide .tourtip.min .tbtns,#tourLayer.guide .tourtip.min .tprog{display:none}
-#tourLayer.guide .gmin{flex:0 0 auto;background:rgba(255,255,255,.25);border:0;border-radius:8px;color:inherit;font:inherit;font-weight:800;cursor:pointer;min-width:34px;min-height:30px;padding:0 8px}
+#tourLayer.guide .tourtip.min .td,#tourLayer.guide .tourtip.min .tact,#tourLayer.guide .tourtip.min .tbtns{display:none}
+#tourLayer.guide .gmin{float:right;background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 4px}
 #tourLayer .tourtip{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:420px;background:var(--green,#58cc02);color:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #tourLayer .tt{display:block;font-size:20px;font-weight:800;margin-bottom:4px}
 #tourLayer .td{margin:0 0 12px;font-size:15px;line-height:1.4;font-weight:600}
@@ -751,13 +714,11 @@ pre.ttslog{font-size:11px;line-height:1.35;white-space:pre-wrap;word-break:break
 </script>
 <script>
 /* ==================== LANGUAGES ==================== */
-/* ==================== LANGUAGES ==================== */
 const LANGS = {};
 (function(){
   const T = { translit:true }, R = { rtl:true, arf:true, translit:true }, N = { translit:true, noSpace:true };
   const add = (code, name, native, hello, o)=>{ LANGS[code] = Object.assign({ name, native, hello:hello||'' }, o||{}); };
   // Latin script
-  add('en','English','English','Hello');
   add('af','Afrikaans','Afrikaans','Hallo'); add('sq','Albanian','Shqip','Përshëndetje'); add('eu','Basque','Euskara','Kaixo');
   add('bs','Bosnian','Bosanski','Zdravo'); add('ca','Catalan','Català','Hola'); add('hr','Croatian','Hrvatski','Zdravo');
   add('cs','Czech','Čeština','Ahoj'); add('da','Danish','Dansk','Hej'); add('nl','Dutch','Nederlands','Hallo');
@@ -800,10 +761,8 @@ const LANGS = {};
   add('th','Thai','ไทย','สวัสดี',N); add('ko','Korean','한국어','안녕하세요',T);
   add('lo','Lao','ລາວ','ສະບາຍດີ',T); add('km','Khmer','ខ្មែរ','សួស្តី',T); add('my','Burmese','မြန်မာ','မင်္ဂလာပါ',T);
   add('am','Amharic','አማርኛ','ሰላም',T);
-  // Non-listed (user's language isn't in the list above)
-  add('xx','Non-listed','—','',{ nonListed:true });
 })();
-const LG = c => LANGS[c] || { name:String(c).toUpperCase(), native:'', hello:'' };
+const LG = c => LANGS[c] || (c === 'en' ? { name:'English', native:'English', hello:'Hello' } : { name:String(c).toUpperCase(), native:'', hello:'' });
 function langFromName(s){
   const t = String(s||'').trim().toLowerCase(); if (!t) return null;
   for (const c of Object.keys(LANGS)){
@@ -1788,7 +1747,7 @@ const EX_TYPES = [
   { id:'match-fl',  label:'Match: translation → sentence',    desc:'Pick the right sentence among similar ones' },
   { id:'bank-fl',   label:'Build the sentence',           desc:'Put the words in order' },
   { id:'choice-fl', label:'Choose the sentence',          desc:'English shown, pick the translation' },
-  { id:'type-en',   label:'Type the translation',         desc:'Sentence shown, type the English (English only)' },
+  { id:'type-en',   label:'Type the translation',         desc:'Sentence shown, type the translation in your known language' },
   { id:'choice-en', label:'Choose the translation',       desc:'Sentence shown, pick the translation' },
   { id:'bank-en',   label:'Build the translation',        desc:'Put the translation words in order' },
 ];
@@ -1800,17 +1759,34 @@ function enabledTypes(){
 }
 
 /* ==================== EXERCISE BUILDER ==================== */
-function pickDistractors(pool, sent, tokensOf, normOf, used, count){
+// longest common substring (stem overlap): "يذهبون" / "نذهب" share "ذهب", "gidiyorlar" / "gidiyoruz" share "gidiyor"
+function lcsLen(a, b){
+  let best = 0, prev = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++){
+    const cur = new Array(b.length + 1).fill(0);
+    for (let j = 1; j <= b.length; j++) if (a[i-1] === b[j-1]){ cur[j] = prev[j-1] + 1; if (cur[j] > best) best = cur[j]; }
+    prev = cur;
+  }
+  return best;
+}
+function nearForm(k, c){ if (k === c) return false; const m = Math.min(k.length, c.length); if (m < 3) return false; const l = lcsLen(k, c); return l >= 3 && l >= m * 0.6; }
+// Distractors: about half are other forms of the words in the answer (same verb with another pronoun, same noun with another ending),
+// so a wrong pronoun is a real, visible mistake to learn from; the rest are random words of the library.
+function pickDistractors(pool, sent, tokensOf, normOf, used, count, correct){
   const dPool = [];
   for (const s of pool){ if (s.uid === sent.uid) continue;
     for (const t of tokensOf(s)) if (t && !used.has(normOf(t))) dPool.push(t);
   }
   const distr = [], seenD = new Set();
-  for (const t of shuffle(dPool)){
-    if (distr.length >= count) break;
-    const k = normOf(t); if (seenD.has(k)) continue;
-    seenD.add(k); distr.push(t);
+  const take = t=>{ const k = normOf(t); if (seenD.has(k)) return; seenD.add(k); distr.push(t); };
+  if (correct && correct.length){
+    const cn = [...new Set(correct.map(normOf))].filter(x=>x && x.length >= 3);
+    const near = [], seenN = new Set();
+    for (const t of dPool){ const k = normOf(t); if (seenN.has(k)) continue; seenN.add(k); if (cn.some(c=>nearForm(k, c))) near.push(t); }
+    const cap = Math.max(1, Math.ceil(count / 2));
+    for (const t of shuffle(near)){ if (distr.length >= cap) break; take(t); }
   }
+  for (const t of shuffle(dPool)){ if (distr.length >= count) break; take(t); }
   return distr;
 }
 const PUNCT = /[.,!?;:"“”()،؟؛]/g;
@@ -1889,7 +1865,7 @@ function buildExercise(sent, pool, type){
     const nf = t => normFl(t, lang);
     const used = new Set(flT.map(nf));
     const dCount = Math.max(3, Math.min(6, Math.round(flT.length*0.7)));
-    ex.bank = shuffle([...flT, ...pickDistractors(same, sent, s=>toks(s.target, lang), nf, used, dCount)]);
+    ex.bank = shuffle([...flT, ...pickDistractors(same, sent, s=>toks(s.target, lang), nf, used, dCount, flT)]);
   }
   else if (type === 'bank-en'){
     ex.prompt = sent.target; ex.promptLang = 'fl'; ex.answerLang = 'en';
@@ -1897,7 +1873,7 @@ function buildExercise(sent, pool, type){
     const nk = t => normFl(t, k.lang);
     const used = new Set(kT.map(nk));
     const dCount = Math.max(3, Math.min(6, Math.round(kT.length*0.6)));
-    ex.bank = shuffle([...kT, ...pickDistractors(sameK, sent, s=>toks(kn(s).text, k.lang), nk, used, dCount)]);
+    ex.bank = shuffle([...kT, ...pickDistractors(sameK, sent, s=>toks(kn(s).text, k.lang), nk, used, dCount, kT)]);
   }
   else if (type === 'choice-fl'){
     ex.prompt = k.text; ex.promptLang = 'en'; ex.answerLang = 'fl';
@@ -1919,7 +1895,6 @@ function buildExercise(sent, pool, type){
     ex.optSent = {}; ex.optSent[k.text] = sent; near.forEach(s=>{ ex.optSent[kn(s).text] = s; });
   }
   else if (type === 'type-en'){
-    if (k.lang !== 'en') return null;
     ex.prompt = sent.target; ex.promptLang = 'fl'; ex.answerLang = 'en';
     ex.correct = k.text;
   }
@@ -1934,8 +1909,8 @@ function stemSplit(a, b){
 
 /* ==================== LEVELS ==================== */
 const SUBS = ['a','b','c'];
-const SUB_NEW = [['match-en','match-fl'], ['bank-fl','choice-fl'], ['type-en','choice-en','bank-en']];
-const SUB_DESC = ['Intro & match','Build sentences','Translate to English'];
+const SUB_NEW = [['match-en','match-fl'], ['bank-fl','choice-fl'], ['type-en']];   // c = the user produces the translation alone (typing); if typing is switched off in Settings: choice-en / bank-en
+const SUB_DESC = ['Intro & match','Build sentences','Write the translation'];
 // Length in words of the sentence's OWN language (never English).
 // Languages written without spaces (Chinese, Japanese, Thai…) are split into real words with Intl.Segmenter; characters are the fallback.
 function wordCount(text, lang){
@@ -2157,13 +2132,10 @@ function pickType(c){
   const en = enabledTypes(); let set = en;
   const s = state.sess, why = { base:'all enabled exercise types', note:'' };
   if (s.mode === 'level' && c.kind === 'new'){
-    const lvl = lv(s.lang), n = SUB_NEW[lvl.sub].filter(t=>en.includes(t));
+    const lvl = lv(s.lang); let n = SUB_NEW[lvl.sub].filter(t=>en.includes(t));
+    if (!n.length && lvl.sub === 2) n = ['choice-en', 'bank-en'].filter(t=>en.includes(t));
     if (n.length){ set = n; why.base = 'new types of sub-level ' + lvl.level + SUBS[lvl.sub]; }
     else why.note = 'all types of this sub-level are disabled in Settings';
-  }
-  if (kn(c.sent).lang !== 'en'){
-    const w = set.filter(t=>t !== 'type-en');
-    if (w.length){ if (w.length !== set.length) why.note += ' type-en removed (known side is not English)'; set = w; }
   }
   const chosen = set[Math.floor(Math.random()*set.length)];
   why.set = set.slice(); why.chosen = chosen; TYPE_WHY = why;
@@ -2610,6 +2582,7 @@ function multiRanges(norm, parts){
   return norm.length > tot ? out : null;             // something must remain between the parts
 }
 function buildNoteIdx(){
+  try { if (state.kw) state.kw.cache = {}; } catch(e){}   // the quick-check word list must notice every note change
   NOTE_IDX = {}; NP.clear(); STRUCT_IDX = {}; STRUCT_CACHE.clear();
   for (const n of NOTES){
     if (n.type === 'struct'){ const sl = parseStruct(n.text, n.lang); if (sl) (STRUCT_IDX[n.lang] || (STRUCT_IDX[n.lang] = [])).push({ note:n, slots:sl }); continue; }
@@ -2931,17 +2904,25 @@ function openNoteEditor(o){
     const patEl = q('#nPat'), txtEl = q('#nTxt');
     patEl.value = ex ? notePat(ex) : ''; txtEl.value = ex ? (ex.note || '') : '';
 
+    let tagQ = '';
     const paintTags = ()=>{
       const box = q('#nChips'); box.innerHTML = '';
       const names = [...new Set([...tagSet, ...(kind === 'struct' ? STYLE_TAGS : []), ...allTags(), ...PRESET_TAGS])];
-      names.forEach(t=>{
+      const fq = tagQ.trim().toLowerCase();
+      names.filter(t=>!fq || t.toLowerCase().includes(fq) || String(tagLabel(t)).toLowerCase().includes(fq)).forEach(t=>{
         const b = document.createElement('button'); b.type = 'button'; b.className = 'tchip' + (tagSet.has(t) ? ' on' : ''); b.textContent = tagLabel(t);
         b.onclick = ()=>{ if (tagSet.has(t)) tagSet.delete(t); else tagSet.add(t); paintTags(); };
         box.appendChild(b);
       });
     };
     paintTags();
-    const addTag = ()=>{ const v = q('#nTagIn').value.trim().toLowerCase(); if (v){ tagSet.add(v); q('#nTagIn').value = ''; paintTags(); } };
+    const addTag = ()=>{
+      const v = q('#nTagIn').value.trim().toLowerCase(); if (!v) return;
+      const all = [...new Set([...tagSet, ...STYLE_TAGS, ...allTags(), ...PRESET_TAGS])];
+      const hit = all.find(t=>t.toLowerCase() === v || String(tagLabel(t)).toLowerCase() === v);   // already exists → just select it, never a duplicate
+      tagSet.add(hit || v); q('#nTagIn').value = ''; tagQ = ''; paintTags();
+    };
+    q('#nTagIn').oninput = ()=>{ tagQ = q('#nTagIn').value; paintTags(); };
     q('#nTagAdd').onclick = addTag;
     q('#nTagIn').onkeydown = e=>{ if (e.key === 'Enter'){ e.preventDefault(); addTag(); } };
 
@@ -5576,7 +5557,7 @@ function renderLesson0(){
   const instruction = {
     'bank-fl':'Build the ' + L.name + ' sentence',
     'choice-fl':'Choose the ' + L.name + ' translation',
-    'type-en':'Translate to English',
+    'type-en':'Translate to ' + KN,
     'choice-en':'Choose the ' + KN + ' translation',
     'bank-en':'Build the ' + KN + ' sentence',
     'match-en':'Pick the matching ' + KN + ' sentence',
@@ -5707,7 +5688,7 @@ function buildTypeUI(){
   const ta = document.createElement('input');
   ta.type = 'text';
   ta.className = 'typein';
-  ta.placeholder = 'Type the English translation…';
+  ta.placeholder = 'Type the ' + (state.ex && state.ex.kLang && state.ex.kLang !== 'en' ? LG(state.ex.kLang).name : 'English') + ' translation…';
   ta.autocomplete = 'off'; ta.autocapitalize = 'off'; ta.spellcheck = false;
   ta.dir = (state.ex && state.ex.kLang && LG(state.ex.kLang).rtl) ? 'rtl' : 'ltr';
   ta.value = state.answer || '';
@@ -5875,7 +5856,7 @@ function submit(){
     if (ex.kLang === 'en'){
       const g = normEn(givenStr), c = normEn(ex.correct);
       suggested = g === c || (lev(g,c) <= 2 && c.length > 10);
-    } else suggested = normFl(givenStr, ex.kLang) === normFl(ex.correct, ex.kLang);
+    } else { const g = normFl(givenStr, ex.kLang), c = normFl(ex.correct, ex.kLang); suggested = g === c || (ex.type === 'type-en' && c.length > 12 && lev(g, c) <= 1); }
   } else {
     suggested = givenStr === ex.correct;
   }
@@ -6563,6 +6544,47 @@ function piperSplit(text, max){
 
 /* ---------- audio store (Cache Storage + a small in-memory layer) ---------- */
 const TTS_MEM = new Map(), TTS_FLIGHT = new Map(), TTS_HAVE = new Set();
+/* ---------- cut the silence the voice engines put before (and after) the speech: done once, before the audio is saved ---------- */
+function ttsTrimWavBuf(buf){
+  if (buf.byteLength < 44) return null;
+  const dv = new DataView(buf), tag = o=>String.fromCharCode(dv.getUint8(o), dv.getUint8(o+1), dv.getUint8(o+2), dv.getUint8(o+3));
+  if (tag(0) !== 'RIFF' || tag(8) !== 'WAVE') return null;
+  let p = 12, fmt = null, dOff = -1, dLen = 0;
+  while (p + 8 <= buf.byteLength){
+    const id = tag(p), sz = dv.getUint32(p + 4, true);
+    if (id === 'fmt ') fmt = { f:dv.getUint16(p + 8, true), ch:dv.getUint16(p + 10, true), sr:dv.getUint32(p + 12, true), bits:dv.getUint16(p + 22, true) };
+    else if (id === 'data'){ dOff = p + 8; dLen = Math.min(sz, buf.byteLength - dOff); break; }
+    p += 8 + sz + (sz & 1);
+  }
+  if (!fmt || dOff < 0 || !fmt.ch || !fmt.sr) return null;
+  const pcm16 = (fmt.f === 1 || fmt.f === 0xFFFE) && fmt.bits === 16, f32 = fmt.f === 3 && fmt.bits === 32, u8 = fmt.f === 1 && fmt.bits === 8;
+  if (!pcm16 && !f32 && !u8) return null;
+  const bps = fmt.bits / 8, frame = bps * fmt.ch, n = Math.floor(dLen / frame);
+  if (n < fmt.sr * 0.2) return null;
+  const amp = i=>{ let m = 0; for (let c = 0; c < fmt.ch; c++){ const o = dOff + i * frame + c * bps;
+      const v = pcm16 ? Math.abs(dv.getInt16(o, true)) / 32768 : f32 ? Math.abs(dv.getFloat32(o, true)) : Math.abs(dv.getUint8(o) - 128) / 128;
+      if (v > m) m = v; } return m; };
+  let peak = 0; for (let i = 0; i < n; i += 4){ const a = amp(i); if (a > peak) peak = a; }
+  if (peak < 0.01) return null;
+  const thr = Math.max(0.004, peak * 0.03);
+  let first = -1, last = -1;
+  for (let i = 0; i < n; i++) if (amp(i) > thr){ first = i; break; }
+  if (first < 0) return null;
+  for (let i = n - 1; i >= first; i--) if (amp(i) > thr){ last = i; break; }
+  const start = Math.max(0, first - Math.round(fmt.sr * 0.03)), end = Math.min(n, last + Math.round(fmt.sr * 0.15));
+  if (start < fmt.sr * 0.02 && end > n - fmt.sr * 0.05) return null;          // nothing worth cutting
+  const bytes = (end - start) * frame, out = new ArrayBuffer(44 + bytes), ov = new DataView(out);
+  const w = (o, t)=>{ for (let i = 0; i < 4; i++) ov.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); ov.setUint32(4, 36 + bytes, true); w(8, 'WAVE'); w(12, 'fmt '); ov.setUint32(16, 16, true);
+  ov.setUint16(20, f32 ? 3 : 1, true); ov.setUint16(22, fmt.ch, true); ov.setUint32(24, fmt.sr, true);
+  ov.setUint32(28, fmt.sr * frame, true); ov.setUint16(32, frame, true); ov.setUint16(34, fmt.bits, true);
+  w(36, 'data'); ov.setUint32(40, bytes, true);
+  new Uint8Array(out, 44).set(new Uint8Array(buf, dOff + start * frame, bytes));
+  return out;
+}
+async function ttsTrimSilence(blob){
+  try { const o = ttsTrimWavBuf(await blob.arrayBuffer()); return o ? new Blob([o], { type:'audio/wav' }) : blob; } catch(e){ return blob; }
+}
 const TTS_MAXAUDIO = 1500;                               // sentences kept; the oldest go first
 const TTS_STATS = { hit:0, local:0, demo:0, pre:0, localMs:0, demoMs:0, skipped:0 };
 let TTS_RUN = 0; const TTS_WAIT = [];
@@ -6572,7 +6594,8 @@ function ttsKey(cfg, text){ const s = cfg.model + '|' + (cfg.sid || 0) + '|' + (
 async function ttsCacheScan(){ try { const c = await caches.open(TTS_CACHE); (await c.keys()).forEach(r=>TTS_HAVE.add(r.url)); } catch(e){} }
 async function ttsCacheGet(key){
   if (TTS_MEM.has(key)) return TTS_MEM.get(key);
-  try { const c = await caches.open(TTS_CACHE), r = await c.match(key); if (r){ const b = await r.blob(); TTS_MEM.set(key, b); TTS_HAVE.add(key); return b; } } catch(e){}
+  try { const c = await caches.open(TTS_CACHE), r = await c.match(key); if (r){ let b = await r.blob(); if (!r.headers.get('X-Trim')){ b = await ttsTrimSilence(b); await ttsCachePut(key, b); }   // audio saved by an older version: trimmed once
+      TTS_MEM.set(key, b); TTS_HAVE.add(key); return b; } } catch(e){}
   return null;
 }
 let TTS_PUTS = 0;
@@ -6583,7 +6606,7 @@ async function ttsTrim(){
 async function ttsCachePut(key, blob){
   TTS_MEM.set(key, blob); if (TTS_MEM.size > 60) TTS_MEM.delete(TTS_MEM.keys().next().value);
   TTS_HAVE.add(key);
-  try { const c = await caches.open(TTS_CACHE); await c.put(key, new Response(blob, { headers:{ 'Content-Type':blob.type || 'audio/wav' } })); } catch(e){}
+  try { const c = await caches.open(TTS_CACHE); await c.put(key, new Response(blob, { headers:{ 'Content-Type':blob.type || 'audio/wav', 'X-Trim':'1' } })); } catch(e){}
   if (++TTS_PUTS % 40 === 0) ttsTrim();
 }
 async function ttsCacheCount(){ try { const c = await caches.open(TTS_CACHE); return (await c.keys()).length; } catch(e){ return 0; } }
@@ -6730,6 +6753,7 @@ async function ttsGet(cfg, text, o){
     if (eng.kind === 'local') b = await ttsLocalSynth(cfg, text, eng.id, !o.prefetch);
     else if (eng.kind === 'need'){ if (!(TTS.dfall || o.preview)) throw ttsNotDownloaded(eng.id); b = await ttsDemoGet(cfg, text); }
     else b = await ttsDemoGet(cfg, text);
+    b = await ttsTrimSilence(b);
     await ttsCachePut(key, b); return b;
   })();
   TTS_FLIGHT.set(key, p);
@@ -7530,8 +7554,8 @@ let ONB_DONE = loadLS(LS.onb, false);
    A user who finished an older version sees it again, with a note “We changed something” (INTRO_NEWS says what).
    IDEA (not built): feature previews = small cards for users who 1) have seen the intro and 2) have an older INTRO_VERSION,
    each card tied to ONE new feature (id → text + a link to its screen), shown once and then dismissed. */
-const INTRO_VERSION = 5;
-const INTRO_NEWS = { 3: 'The main page changed: the Library is now its own page, and stars restart every day.', 4: 'Fixed: the guide tips.', 5: 'New: a step in the guide that explains the translation language and the side language, with a practice copy of the setting and the lesson.' };
+const INTRO_VERSION = 4;
+const INTRO_NEWS = { 3: 'The main page changed: the Library is now its own page, and stars restart every day.' /* , 4: '…' */ };
 let ONB2_DONE = loadLS(LS.onb2, false);          // the introduction has been seen (at least once)
 Object.assign(LS, { beta:'arTrainer:beta' });
 let INTRO_SEEN_VER = loadLS(LS.onbVer, ONB2_DONE ? 2 : 0);          // the introduction version the user last saw
@@ -7955,7 +7979,7 @@ function renderGloss(){
 /* ---------- known-words test ---------- */
 state.kw = { lang:'', sel:new Set(), cache:{}, sub:'' };
 const KW_SHOWN = loadLS('arTrainer:kwShown', {});       // lang -> words already put in front of you (picked or not): never shown again
-let KW_OPT = Object.assign({ groups:false, inline:true, every:15, size:10 }, loadLS('arTrainer:kwOpt', {}));
+let KW_OPT = Object.assign({ groups:false, inline:true, every:15, size:10, infer:true, inferMin:2 }, loadLS('arTrainer:kwOpt', {}));
 function kwShownSet(l){ const a = KW_SHOWN[l]; return a instanceof Set ? a : (KW_SHOWN[l] = new Set(a || [])); }
 function kwSaveShown(){ const o = {}; for (const k of Object.keys(KW_SHOWN)) o[k] = [...kwShownSet(k)]; saveLS('arTrainer:kwShown', o); }
 function kwSaveOpt(){ saveLS('arTrainer:kwOpt', KW_OPT); }
@@ -7975,8 +7999,28 @@ function kwGroupMap(lang){
   for (const name of Object.keys(g)) for (const w of g[name].split(' ')){ const n = noteNorm(w, lang); if (n && !m[n]) m[n] = name; }
   return KW_GMAP[lang] = m;
 }
+// Words of sentences the user has learned (answered right at least `inferMin` times, the last answer right) are known: they get the "known" note.
+function kwInfer(lang){
+  if (!KW_OPT.infer) return 0;
+  const okN = new Map(), lastOk = new Map();
+  for (const a of ATTEMPTS){ if (a.lang !== lang) continue; lastOk.set(a.id, !!a.correct); if (a.correct) okN.set(a.id, (okN.get(a.id) || 0) + 1); }
+  const added = new Set(); let n = 0;
+  for (const [uid, c] of okN){
+    if (c < (+KW_OPT.inferMin || 2) || lastOk.get(uid) !== true) continue;
+    const sent = BY_UID.get(uid); if (!sent) continue;
+    for (const w of wordsOfSentence(sent)){
+      const nw = noteNorm(w, lang);
+      if (!nw || added.has(nw) || noteCovers(nw, lang)) continue;
+      added.add(nw); NOTES.push({ id:nid(), lang, type:'word', text:nw, note:'', tags:['known'], auto:true, inferred:true, created:Date.now() }); n++;
+    }
+  }
+  if (n){ saveLS(LS.notes, NOTES); NOTES_SHADOW = JSON.stringify(NOTES); buildNoteIdx(); state.kw.inferred = (state.kw.inferred || 0) + n; dbg('kw', n + ' word(s) marked known from learned sentences'); }
+  return n;
+}
 function vocabFor(lang){
-  const c = state.kw.cache[lang]; if (c) return c;
+  const an = state.kw.an || (state.kw.an = {});
+  const c = state.kw.cache[lang]; if (c && an[lang] === ATTEMPTS.length) return c;      // new answers → look again
+  an[lang] = ATTEMPTS.length; kwInfer(lang);
   const df = new Map();
   for (const s of langSentences(lang)){
     const seenHere = new Set();
@@ -8020,6 +8064,7 @@ function renderKnown(){
   const f = document.createElement('div'), k = state.kw;
   if (!k.lang || !ACTIVE.includes(k.lang)) k.lang = ACTIVE[0];
   const un = kwUnseen(k.lang), gm = kwGroupMap(k.lang), pg = kwPage(k.lang, KW_PAGE, k.sub), page = pg.words;
+  if (k.inferred){ const ni = k.inferred; k.inferred = 0; setTimeout(()=>toast(ni + ' words marked known (from sentences you learned)'), 0); }
   const chip = (id, label, n)=>`<button class="btn btn-sm ${(k.sub === id) ? 'btn-green' : 'btn-ghost'}" data-sub="${esc(id)}" style="margin:2px">${esc(label)} · ${n}</button>`;
   const lvChips = KW_LEVELS.map(l=>[l[0], un.filter(w=>w.lv === l[0]).length]).filter(x=>x[1]).map(x=>chip('l:' + x[0], x[0], x[1])).join('');
   const gChips = KW_OPT.groups ? Object.keys(KW_GROUPS[k.lang] || {}).map(g=>[g, un.filter(w=>gm[w.norm] === g).length]).filter(x=>x[1]).map(x=>chip('g:' + x[0], x[0], x[1])).join('') : '';
@@ -8070,6 +8115,7 @@ function kwOptEl(){
     r.innerHTML = `<span class="cb${get() ? ' on' : ''}">✓</span><div class="body"><div class="en">${t}</div><div class="hint" style="margin:2px 0 0">${s}</div></div>`;
     r.onclick = ()=>{ set(!get()); kwSaveOpt(); render(true); }; d.appendChild(r); };
   row('Word-group subtests', 'Pronouns, auxiliaries, prepositions, conjunctions, numbers… each shown alone on its own page.', ()=>KW_OPT.groups, v=>KW_OPT.groups = v);
+  row('Infer known words', 'Words inside sentences you have answered right at least twice are saved as “known” automatically and not asked again.', ()=>KW_OPT.infer, v=>{ KW_OPT.infer = v; state.kw.cache = {}; });
   row('Spread the test through practice', 'Every few cards a small page of not-yet-asked words appears, instead of one long test up front.', ()=>KW_OPT.inline, v=>KW_OPT.inline = v);
   if (KW_OPT.inline){
     const sel = (label, vals, key)=>{ const w = document.createElement('div'); w.className = 'hint'; w.style.marginTop = '8px'; w.textContent = label + ' ';
@@ -8103,47 +8149,6 @@ function obLangGrid(ob, multi, box){
   if (!list.length) box.innerHTML = '<div class="empty">No language matches.</div>';
 }
 function presentCodes(){ return langsPresent().map(p=>p.code); }
-/* ---------- interactive demo: Settings → Languages, and where it shows in the lesson ---------- */
-function obLangDemo(host){
-  if (!host) return;
-  const T = { sent:'أنا أقرأ كتابًا', words:['كتابًا','أقرأ','أنا'], en:'I am reading a book.', de:'Ich lese ein Buch.', fr:'Je lis un livre.', es:'Leo un libro.' };
-  const N = { en:'English (default)', de:'Deutsch', fr:'Français', es:'Español' };
-  const short = { en:'English', de:'Deutsch', fr:'Français', es:'Español' };
-  const st = { known:'en', side:'' };
-  const line = (k, code, cls)=>`<div class="lgxline ${cls}"><i class="obn">${k}</i><span dir="ltr">${T[code]}</span></div>`;
-  const lines = ()=>line('A', st.known, 'a') + (st.side ? line('B', st.side, 'b') : '<div class="lgxline none"><i class="obn">B</i><span>— none —</span></div>');
-  const paint = ()=>{
-    host.innerHTML = `
-      <h4>Where to set it</h4>
-      <p class="lgxp">Settings → <b>Languages</b>. Change the two lists below (this is a practice copy: your real settings stay as they are).</p>
-      <div class="acc open" style="margin:0"><div class="acchead" style="cursor:default"><span class="accn">1</span><span class="acct">Languages</span><span class="accar">▴</span></div>
-        <div class="accbody" style="padding-top:8px">
-          <div class="hint">Learning: Arabic (change it from the title menu)</div>
-          <div class="hint" style="margin-top:10px"><i class="obn" style="position:static;display:inline-block;margin-inline-end:6px">A</i>Known language — the language the sentences are translated into</div>
-          <select class="field" id="lgK">${Object.keys(N).map(c=>`<option value="${c}"${c === st.known ? ' selected' : ''}>${N[c]}</option>`).join('')}</select>
-          <div class="hint" style="margin-top:12px"><i class="obn" style="position:static;display:inline-block;margin-inline-end:6px">B</i>Side translation — shown beside the known-language sentence</div>
-          <select class="field" id="lgS"><option value="">None</option>${Object.keys(short).filter(c=>c !== st.known).map(c=>`<option value="${c}"${c === st.side ? ' selected' : ''}>${short[c]}</option>`).join('')}</select>
-        </div></div>
-      <h4 style="margin-top:16px">Where it appears in the lesson</h4>
-      <div class="obphone" style="margin-top:6px">
-        <div class="lgxtag">Introduction card</div>
-        <div class="lgxcard" style="margin-top:0">
-          <div class="lgxt">${T.sent}</div>
-          ${lines()}
-        </div>
-        <div class="lgxtag" style="margin-top:12px">Build the sentence: you read A (and B), then tap the Arabic words</div>
-        <div class="lgxcard" style="margin-top:0">
-          ${lines()}
-          <div class="obchips" style="direction:rtl">${T.words.map(w=>`<span>${w}</span>`).join('')}</div>
-        </div>
-      </div>
-      <div class="lgxnote">• A = the main translation, big. B = the optional second one, smaller and grey, under A.<br>• B can never be the same language as A.<br>• A language is offered in the real list only if at least half of its sentences match your library; with no translation, English is shown instead.</div>`;
-    host.querySelector('#lgK').onchange = e=>{ st.known = e.target.value; if (st.side === st.known) st.side = ''; paint(); };
-    host.querySelector('#lgS').onchange = e=>{ st.side = e.target.value; paint(); };
-  };
-  paint();
-}
-
 function finishOnboarding(){
   const ob = state.ob;
   const present = presentCodes(), want = [...ob.learn].filter(c=>c !== ob.native || c === 'en' ? true : true);
@@ -8283,12 +8288,11 @@ const GUIDE_KEY = 'arTrainer:guide';
 let GUIDE_I = loadLS(GUIDE_KEY, 'done'), guideLayer = null, guideShown = -1, guideTaps = 0;
 const NV_NAME = { off:'notes hidden', hl:'highlights only', list:'highlights + notes list' };
 const GUIDE = [
-  { sel:'#titleBtn', t:'1 · Load a language', d:'Tap the white button at the top (the title with ▾) to open the language list.' },
+  { sel:'#titleBtn', t:'1 · Load a language', d:'Tap the title to open the language list.' },
   { sel:'#ddAdd', t:'1 · Load a language', d:'Tap “Add language”.' },
   { sel:'#stQ', until:()=>{ const q = document.querySelector('#stQ'); return q && q.value.trim().length > 0; }, t:'1 · Load a language', d:'Type the name of the language you want to learn (for example “German”).' },
   { sel:'.deck button.btn-green:not([disabled])', t:'1 · Load a language', d:'Tap Get next to your language. Sentences are translated into your interface language.' },
   { sel:'#backBtn', t:'1 · Load a language', d:'Go back to the main page.' },
-  { sel:'body', panel:'lang', info:true, t:'1 · Translation & side language', d:'Set once in Settings → Languages, before you start. Try it here and see where it shows up in the lesson.' },
   { sel:'.lvcard [data-lv]', t:'2 · Start practising', d:'Tap Continue to begin a lesson.' },
   { sel:'[title="Add a note"]', t:'3 · Notes: write', d:'Tap ✎ to add a note to this sentence.' },
   { sel:'#nWords', t:'3 · Notes: pick', d:'Tap the word you want the note for.' },
@@ -8326,7 +8330,7 @@ function guideTick(){
   const st = GUIDE[GUIDE_I]; if (!st){ guideEnd(); return; }
   if (!guideLayer){
     guideLayer = document.createElement('div'); guideLayer.id = 'tourLayer'; guideLayer.className = 'guide';
-    guideLayer.innerHTML = '<div class="tourring"></div><div class="tourtip"><div class="thead"><b class="tt"></b><button class="gmin" id="gMin" title="Hide / show">▾</button></div><p class="td"></p><div class="tact"></div><div class="tprog"><i></i></div><div class="tbtns"><button class="linkbtn" id="gExit">Exit</button><span class="tcount"></span><button class="btn btn-sm" id="gSkip">Skip</button></div></div>';
+    guideLayer.innerHTML = '<div class="tourring"></div><div class="tourtip"><button class="gmin" id="gMin" title="Hide / show">▾</button><b class="tt"></b><p class="td"></p><div class="tact"></div><div class="tbtns"><button class="linkbtn" id="gExit">Exit</button><span class="tdots"></span><button class="btn btn-sm" id="gSkip">Skip</button></div></div>';
     document.body.appendChild(guideLayer);
     guideLayer.querySelector('#gExit').onclick = guideEnd;
     guideLayer.querySelector('#gSkip').onclick = ()=>{ if (GUIDE_I >= GUIDE.length - 1) guideEnd(); else guideSet(GUIDE_I + 1); };
@@ -8338,7 +8342,7 @@ function guideTick(){
   const dd = typeof st.d === 'function' ? st.d() : st.d;
   guideLayer.querySelector('.tt').textContent = st.t;
   guideLayer.querySelector('.td').textContent = ok ? dd : dd + ' (Not on screen? Open the right screen, close any panel, or press Skip.)';
-  guideLayer.querySelector('.tprog i').style.width = Math.round((GUIDE_I + 1) / GUIDE.length * 100) + '%'; guideLayer.querySelector('.tcount').textContent = (GUIDE_I + 1) + ' / ' + GUIDE.length;
+  guideLayer.querySelector('.tdots').innerHTML = GUIDE.map((_, k)=>'<i' + (k === GUIDE_I ? ' class="on"' : '') + '></i>').join('');
   guideLayer.querySelector('#gSkip').textContent = st.info ? (GUIDE_I >= GUIDE.length - 1 ? 'Done' : 'Next') : 'Skip';
   tip.classList.toggle('min', guideMin); guideLayer.querySelector('#gMin').textContent = guideMin ? '▴' : '▾';
   if (guideShown !== GUIDE_I){
@@ -8348,12 +8352,6 @@ function guideTick(){
     (st.actions || []).forEach(a=>{ const b = document.createElement('button'); b.className = 'btn btn-sm'; b.textContent = a.label; b.onclick = a.fn; act.appendChild(b); });
     if (ok){ try { el.scrollIntoView({ block:'center' }); } catch(e){} }
   }
-  let pn = guideLayer.querySelector('.gpanel');
-  if (st.panel && !guideMin){
-    if (!pn || pn.dataset.k !== st.panel){ if (pn) pn.remove(); pn = document.createElement('div'); pn.className = 'gpanel'; pn.dataset.k = st.panel; guideLayer.insertBefore(pn, tip); if (st.panel === 'lang') obLangDemo(pn); }
-    pn.style.bottom = (tip.offsetHeight + 24) + 'px';
-  } else if (pn){ pn.remove(); }
-  if (st.panel){ ring.style.width = ring.style.height = '0px'; tip.style.bottom = '12px'; tip.style.top = 'auto'; return; }
   const inSheet = !!document.getElementById('overlay');
   if (!ok){ ring.style.width = ring.style.height = '0px'; tip.style.top = '12px'; tip.style.bottom = 'auto'; return; }
   const r = el.getBoundingClientRect(), pad = 8;
