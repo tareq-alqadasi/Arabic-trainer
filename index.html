@@ -629,6 +629,31 @@ html[dir=rtl] .deck-meta{text-align:start}
 .dgrow.ok{border-color:var(--green)}.dgrow.bad{border-color:var(--red,#c33);background:rgba(200,50,50,.07)}
 .dghint{margin-top:4px;font-weight:700;color:var(--red-t,#a30000)}.dgrow.info .dghint{color:inherit;font-weight:400;opacity:.8}
 pre.ttslog{font-size:11px;line-height:1.35;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto;background:rgba(0,0,0,.05);border-radius:10px;padding:8px;margin:0}
+
+.chip.haspy{text-align:center;padding-top:5px;padding-bottom:6px}
+.chip .py{display:block;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.25;margin-top:1px;direction:ltr;unicode-bidi:isolate;font-family:'Nunito',system-ui,sans-serif;letter-spacing:.2px}
+.vkfab{position:fixed;right:12px;bottom:130px;width:48px;height:48px;border-radius:50%;border:2px solid var(--line2);background:var(--card,#fff);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;z-index:1000;box-shadow:0 3px 10px rgba(0,0,0,.25);touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;opacity:.92}
+.vkfab:hover{opacity:1}
+.vkpanel{position:fixed;left:0;right:0;bottom:0;z-index:1001;background:var(--card,#fff);color:var(--ink);border-top:2px solid var(--line2);box-shadow:0 -4px 16px rgba(0,0,0,.18);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none}
+.vkh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vkh select{max-width:46vw;border:2px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;font-weight:700;font-size:13px;background:var(--bg2);color:var(--ink)}
+.vkvars{display:flex;gap:4px;flex-wrap:wrap}
+.vkt{border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:10px;padding:5px 10px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.vkt.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.vkscroll{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:5px;-webkit-overflow-scrolling:touch}
+.vkscroll.rtl{direction:rtl}
+.vkrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.vkscroll .vkrow{justify-content:center}
+.vk{min-width:38px;height:42px;padding:0 8px;border:2px solid var(--line2);border-radius:10px;background:var(--card,#fff);color:var(--ink);font-size:20px;font-weight:700;font-family:'Noto Naskh Arabic','Nunito',system-ui,'Noto Sans',sans-serif;line-height:1;cursor:pointer;box-shadow:0 2px 0 var(--line2);touch-action:manipulation}
+.vk:active{transform:translateY(2px);box-shadow:none;background:var(--blue-l)}
+.vk.alt{background:var(--bg2);font-size:18px}
+.vk.mark{font-size:22px;color:var(--blue-d)}
+.vk.space{flex:1;max-width:220px}
+.vknote{font-size:11.5px;color:var(--ink2);font-weight:600;text-align:center}
+body.vkb-open{padding-bottom:var(--vkbh,0px)}
+body.vkb-open .footer{bottom:var(--vkbh,0px)}
+body.vkb-open .overlay{padding-bottom:var(--vkbh,0px)}
+@media (max-width:420px){.vk{min-width:32px;height:40px;padding:0 5px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -1355,17 +1380,26 @@ function tashkilWord(arabicWord, translitWord){
     if (arCh === 'ا' && tok.t === 'V'){ ti++; continue; }
     if (tok.t === 'C' && arMatches(arCh, tok)){
       ti++;
-      const next = tokens[ti]; if (!next) continue;
-      if (next.t === 'V'){ result.push(tashkilMark(next.v)); ti++; }
-      else if (next.t === 'C'){
-        if (next.key === tok.key){
-          result.push(SHADDA); ti++;
-          const after = tokens[ti];
-          if (after && after.t === 'V'){ result.push(tashkilMark(after.v)); ti++; }
-          else if (after && after.t === 'C'){ result.push(SUKUN); }
-          else if (after && after.t === 'L'){ result.push(tashkilMark(after.v)); }
-        } else { result.push(SUKUN); }
-      } else if (next.t === 'L'){ result.push(tashkilMark(next.v)); }
+      const pred = [];                                   // the engine's guess for this letter
+      const next = tokens[ti];
+      if (next){
+        if (next.t === 'V'){ pred.push(tashkilMark(next.v)); ti++; }
+        else if (next.t === 'C'){
+          if (next.key === tok.key){
+            pred.push(SHADDA); ti++;
+            const after = tokens[ti];
+            if (after && after.t === 'V'){ pred.push(tashkilMark(after.v)); ti++; }
+            else if (after && after.t === 'C'){ pred.push(SUKUN); }
+            else if (after && after.t === 'L'){ pred.push(tashkilMark(after.v)); }
+          } else { pred.push(SUKUN); }
+        } else if (next.t === 'L'){ pred.push(tashkilMark(next.v)); }
+      }
+      // marks the user already wrote on this letter win over the guess (never two sets of marks)
+      let uj = ai + 1, user = '';
+      while (uj < arabicWord.length && isArDiacritic(arabicWord[uj])){ user += arabicWord[uj]; uj++; }
+      if (/[\u064B-\u0652\u0670]/.test(user)){
+        if (pred.includes(SHADDA) && !user.includes(SHADDA)) result.push(SHADDA);   // keep a doubling the user did not write
+      } else pred.forEach(m=>result.push(m));
     }
   }
   return result.join('');
@@ -1377,6 +1411,324 @@ function addTashkil(arabic, translit){
   if (aw.length !== tw.length) return arabic;
   return aw.map((w,i)=>tashkilWord(w, tw[i])).join(' ');
 }
+
+/* ==================== READINGS (transliteration / pinyin) UNDER TILES — any language ==================== */
+const PY_SPLIT = /[\s'’‘`´\-–—·.,!?;:，。！？、；：“”"()（）\[\]{}]+/;
+let READ_IDX = {}, SENT_RD = new Map();
+function readOn(lang){ return !!READ_ON[lang]; }
+function setReadOn(lang, v){ READ_ON[lang] = !!v; saveLS(LS.readings, READ_ON); }
+function alignReadings(s){            // tile -> reading, only when the sentence and its transliteration have the same number of pieces
+  if (SENT_RD.has(s.uid)) return SENT_RD.get(s.uid);
+  let r = null;
+  if (s.transliteration && s.target){
+    const ns = !!LG(s.lang).noSpace;
+    const keys = ns ? Array.from(String(s.target).replace(/[\s\p{P}\p{S}]/gu,'')) : String(s.target).split(/\s+/).filter(Boolean);
+    const vals = String(s.transliteration).split(ns ? PY_SPLIT : /\s+/).filter(Boolean);
+    if (keys.length && keys.length === vals.length){
+      r = { first:new Map(), all:keys.map((c,i)=>[c, vals[i]]) };
+      r.all.forEach(x=>{ if (!r.first.has(x[0])) r.first.set(x[0], x[1]); });
+    }
+  }
+  SENT_RD.set(s.uid, r); return r;
+}
+function buildReadingIndex(){
+  READ_IDX = {}; SENT_RD = new Map();
+  for (const s of BY_UID.values()){
+    const al = alignReadings(s); if (!al) continue;
+    const L = READ_IDX[s.lang] || (READ_IDX[s.lang] = {});
+    al.all.forEach(x=>{ const t = L[x[0]] || (L[x[0]] = {}); t[x[1]] = (t[x[1]]||0) + 1; });
+  }
+}
+function hasReadings(lang){ return !!(READ_IDX[lang] && Object.keys(READ_IDX[lang]).length); }
+function readingOf(tok, lang){
+  if (!readOn(lang)) return '';
+  const ex = state && state.ex;
+  if (ex && ex.sent && ex.sent.lang === lang){            // the sentence being practised: its own reading first
+    const al = alignReadings(ex.sent); if (al && al.first.has(tok)) return al.first.get(tok);
+  }
+  const t = READ_IDX[lang] && READ_IDX[lang][tok]; if (!t) return '';
+  let best = '', n = 0; for (const k in t) if (t[k] > n){ best = k; n = t[k]; }
+  return best;
+}
+function tileHTML(tok, lang, el){
+  let h = flHTML(displayWord(tok, lang), lang);
+  const py = readingOf(tok, lang);
+  if (py){ h += '<span class="py">' + esc(py) + '</span>'; if (el) el.classList.add('haspy'); }
+  return h;
+}
+
+/* ==================== ON-SCREEN KEYBOARD — any language, one button on every screen ==================== */
+const S_ = t=>t.split(/\s+/).filter(Boolean);
+const chunk_ = (a,n)=>{ const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i+n)); return o; };
+const KBD = {};
+const kb = (o)=>o;
+const AR_MARKS = S_('\u064E \u064F \u0650 \u0651 \u0652 \u064B \u064C \u064D \u0670');
+const LATIN_AZ = S_('a b c d e f g h i j k l m n o p q r s t u v w x y z');
+(function(){
+  const arPunct = ['،','؟','؛','.','!'];
+  KBD.ar = { rtl:true, punct:arPunct, variants:[
+    { id:'abc', label:'A-B-C order', rows:[ S_('ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي') ] },
+    { id:'std', label:'Standard', rows:[ S_('ض ص ث ق ف غ ع ه خ ح ج د'), S_('ش س ي ب ل ا ت ن م ك ط'), S_('ئ ء ؤ ر لا ى ة و ز ظ ذ') ] } ],
+    extra:[ S_('ء أ إ آ ؤ ئ ة ى'), AR_MARKS, S_('٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩') ] };
+  KBD.fa = { rtl:true, punct:arPunct, variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ا آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی') ] }],
+    extra:[ S_('ء أ ئ ؤ ة'), AR_MARKS.slice(0,5), S_('۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹') ] };
+  KBD.ur = { rtl:true, punct:arPunct, variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ا آ ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے ۓ ئ ؤ أ') ] }],
+    extra:[ AR_MARKS.slice(0,5), S_('۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹') ] };
+  KBD.ps = { rtl:true, punct:arPunct, variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ا آ ب پ ت ټ ث ج چ ځ څ ح خ د ډ ذ ر ړ ز ژ ږ س ش ښ ص ض ط ظ ع غ ف ق ک ګ ل م ن ڼ و ه ۀ ی ې ي ۍ ئ ؤ ء') ] }], extra:[ AR_MARKS.slice(0,5) ] };
+  KBD.ckb = { rtl:true, punct:arPunct, variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ئ ا ب پ ت ج چ ح خ د ر ڕ ز ژ س ش ع غ ف ڤ ق ک گ ل ڵ م ن ە ه و ۆ ۇ ی ێ') ] }], extra:[ AR_MARKS.slice(0,5) ] };
+  KBD.sd = { rtl:true, punct:arPunct, variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ا ب ٻ ڀ ت ٿ ٽ ٺ ث ج ڄ ڃ چ ڇ ح خ د ڌ ڏ ڊ ڍ ذ ر ڙ ز س ش ص ض ط ظ ع غ ڦ ف ق ڪ ک گ ڳ ڱ ل م ن ڻ و ه ھ ء ي') ] }], extra:[ AR_MARKS.slice(0,5) ] };
+  KBD.ug = { rtl:true, punct:arPunct, variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ئ ا ە ب پ ت ج چ خ د ر ز ژ س ش غ ف ق ك گ ڭ ل م ن ھ و ۇ ۆ ۈ ۋ ې ى ي') ] }] };
+  KBD.he = { rtl:true, punct:['.',',','?','!','׳','״'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת') ] }],
+    extra:[ S_('\u05B7 \u05B8 \u05B5 \u05B6 \u05B4 \u05B9 \u05BB \u05B0 \u05BC \u05C1 \u05C2') ] };
+  KBD.yi = { rtl:true, punct:['.',',','?','!'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('א אַ אָ ב בֿ ג ד ה ו װ וּ ױ ז ח ט י ײ ײַ כ ך כּ ל מ ם נ ן ס ע פ פּ פֿ ף צ ץ ק ר ש שׂ ת תּ') ] }] };
+  KBD.dv = { rtl:true, punct:['،','؟','.'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ހ ށ ނ ރ ބ ޅ ކ އ ވ މ ފ ދ ތ ލ ގ ޏ ސ ޑ ޒ ޓ ޔ ޕ ޖ ޗ ޙ ޚ ޛ ޜ ޝ ޞ ޟ ޠ ޡ ޢ ޣ ޤ ޥ') ] }], extra:[ S_('ަ ާ ި ީ ު ޫ ެ ޭ ޮ ޯ ް') ] };
+  const cyr = (name, letters, cased)=>({ cased:true, punct:['.',',','?','!','—'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_(letters) ] }] });
+  KBD.ru = cyr('ru','а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я');
+  KBD.uk = cyr('uk','а б в г ґ д е є ж з и і ї й к л м н о п р с т у ф х ц ч ш щ ь ю я');
+  KBD.bg = cyr('bg','а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ь ю я');
+  KBD.sr = cyr('sr','а б в г д ђ е ж з и ј к л љ м н њ о п р с т ћ у ф х ц ч џ ш');
+  KBD.mk = cyr('mk','а б в г д ѓ е ж з ѕ и ј к л љ м н њ о п р с т ќ у ф х ц ч џ ш');
+  KBD.be = cyr('be','а б в г д е ё ж з і й к л м н о п р с т у ў ф х ц ч ш ы ь э ю я ʼ');
+  KBD.kk = cyr('kk','а ә б в г ғ д е ё ж з и й к қ л м н ң о ө п р с т у ұ ү ф х һ ц ч ш щ ъ ы і ь э ю я');
+  KBD.ky = cyr('ky','а б в г д е ё ж з и й к л м н ң о ө п р с т у ү ф х ц ч ш щ ъ ы ь э ю я');
+  KBD.mn = cyr('mn','а б в г д е ё ж з и й к л м н о ө п р с т у ү ф х ц ч ш щ ъ ы ь э ю я');
+  KBD.tg = cyr('tg','а б в г ғ д е ё ж з и ӣ й к қ л м н о п р с т у ӯ ф х ҳ ч ҷ ш ъ э ю я');
+  KBD.tt = cyr('tt','а ә б в г д е ё ж җ з и й к л м н ң о ө п р с т у ү ф х һ ц ч ш щ ъ ы ь э ю я');
+  KBD.el = { cased:true, punct:['·',';','.',',','!'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ ς τ υ φ χ ψ ω') ] }], extra:[ S_('ά έ ή ί ό ύ ώ ϊ ϋ ΐ ΰ') ] };
+  KBD.hy = { cased:true, punct:['։','՝','՞','՛','«','»'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ա բ գ դ ե զ է ը թ ժ ի լ խ ծ կ հ ձ ղ ճ մ յ ն շ ո չ պ ջ ռ ս վ տ ր ց փ ք օ ֆ և') ] }] };
+  KBD.ka = { punct:['.',',','?','!'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ა ბ გ დ ე ვ ზ თ ი კ ლ მ ნ ო პ ჟ რ ს ტ უ ფ ქ ღ ყ შ ჩ ც ძ წ ჭ ხ ჯ ჰ') ] }] };
+  const indic = (vow, cons, signs, digits, punct)=>({ punct:punct||['।','.',',','?','!'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_(cons) ] }], extra:[ S_(vow), S_(signs) ].concat(digits ? [S_(digits)] : []) });
+  KBD.hi = indic('अ आ इ ई उ ऊ ऋ ए ऐ ओ औ ऑ','क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ क्ष त्र ज्ञ ड़ ढ़ फ़ ज़','ा ि ी ु ू ृ े ै ो ौ ॉ ं ः ँ ् ़','० १ २ ३ ४ ५ ६ ७ ८ ९');
+  KBD.mr = KBD.ne = KBD.sa = KBD.hi;
+  KBD.bn = indic('অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ','ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য় ৎ','া ি ী ু ূ ৃ ে ৈ ো ৌ ং ঃ ঁ ্','০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯');
+  KBD.gu = indic('અ આ ઇ ઈ ઉ ઊ ઋ એ ઐ ઓ ઔ','ક ખ ગ ઘ ઙ ચ છ જ ઝ ઞ ટ ઠ ડ ઢ ણ ત થ દ ધ ન પ ફ બ ભ મ ય ર લ વ શ ષ સ હ ળ','ા િ ી ુ ૂ ૃ ે ૈ ો ૌ ં ઃ ઁ ્','૦ ૧ ૨ ૩ ૪ ૫ ૬ ૭ ૮ ૯');
+  KBD.pa = indic('ੳ ਅ ੲ ਆ ਇ ਈ ਉ ਊ ਏ ਐ ਓ ਔ','ਸ ਹ ਕ ਖ ਗ ਘ ਙ ਚ ਛ ਜ ਝ ਞ ਟ ਠ ਡ ਢ ਣ ਤ ਥ ਦ ਧ ਨ ਪ ਫ ਬ ਭ ਮ ਯ ਰ ਲ ਵ ੜ ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼','ਾ ਿ ੀ ੁ ੂ ੇ ੈ ੋ ੌ ਂ ਃ ੰ ੱ ਁ ੍','੦ ੧ ੨ ੩ ੪ ੫ ੬ ੭ ੮ ੯');
+  KBD.or = indic('ଅ ଆ ଇ ଈ ଉ ଊ ଋ ଏ ଐ ଓ ଔ','କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ର ଲ ଳ ଵ ଶ ଷ ସ ହ ଡ଼ ଢ଼ ୟ','ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ଂ ଃ ଁ ୍','୦ ୧ ୨ ୩ ୪ ୫ ୬ ୭ ୮ ୯');
+  KBD.ta = indic('அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ ஃ','க ங ச ஞ ட ண த ந ப ம ய ர ல வ ழ ள ற ன ஜ ஷ ஸ ஹ','ா ி ீ ு ூ ெ ே ை ொ ோ ௌ ்','௦ ௧ ௨ ௩ ௪ ௫ ௬ ௭ ௮ ௯',['.',',','?','!']);
+  KBD.te = indic('అ ఆ ఇ ఈ ఉ ఊ ఋ ఎ ఏ ఐ ఒ ఓ ఔ','క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ఠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ల వ శ ష స హ ళ ఱ','ా ి ీ ు ూ ృ ె ే ై ొ ో ౌ ం ః ఁ ్','౦ ౧ ౨ ౩ ౪ ౫ ౬ ౭ ౮ ౯',['.',',','?','!']);
+  KBD.kn = indic('ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ','ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ','ಾ ಿ ೀ ು ೂ ೃ ೆ ೇ ೈ ೊ ೋ ೌ ಂ ಃ ್','೦ ೧ ೨ ೩ ೪ ೫ ೬ ೭ ೮ ೯',['.',',','?','!']);
+  KBD.ml = indic('അ ആ ഇ ഈ ഉ ഊ ഋ എ ഏ ഐ ഒ ഓ ഔ','ക ഖ ഗ ഘ ങ ച ഛ ജ ഝ ഞ ട ഠ ഡ ഢ ണ ത ഥ ദ ധ ന പ ഫ ബ ഭ മ യ ര ല വ ശ ഷ സ ഹ ള ഴ റ ൻ ൽ ൾ ർ ൺ','ാ ി ീ ു ൂ ൃ െ േ ൈ ൊ ോ ൗ ം ഃ ്','൦ ൧ ൨ ൩ ൪ ൫ ൬ ൭ ൮ ൯',['.',',','?','!']);
+  KBD.si = indic('අ ආ ඇ ඈ ඉ ඊ උ ඌ ඍ එ ඒ ඓ ඔ ඕ ඖ','ක ඛ ග ඝ ඞ ච ඡ ජ ඣ ඤ ට ඨ ඩ ඪ ණ ත ථ ද ධ න ප ඵ බ භ ම ය ර ල ව ශ ෂ ස හ ළ ෆ','ා ැ ෑ ි ී ු ූ ෘ ෙ ේ ෛ ො ෝ ෞ ් ං ඃ','',['.',',','?','!']);
+  KBD.th = { punct:['ๆ','ฯ','.',',','?','!'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ก ข ฃ ค ฅ ฆ ง จ ฉ ช ซ ฌ ญ ฎ ฏ ฐ ฑ ฒ ณ ด ต ถ ท ธ น บ ป ผ ฝ พ ฟ ภ ม ย ร ล ว ศ ษ ส ห ฬ อ ฮ') ] }],
+    extra:[ S_('ะ า ำ เ แ โ ใ ไ ๅ ิ ี ึ ื ุ ู ั ็'), S_('่ ้ ๊ ๋ ์'), S_('๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙') ] };
+  KBD.lo = { punct:['ໆ','.',',','?','!'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ກ ຂ ຄ ງ ຈ ສ ຊ ຍ ດ ຕ ຖ ທ ນ ບ ປ ຜ ຝ ພ ຟ ມ ຢ ຣ ລ ວ ຫ ອ ຮ') ] }], extra:[ S_('ະ າ ຳ ເ ແ ໂ ໃ ໄ ຽ ິ ີ ຶ ື ຸ ູ ັ ົ'), S_('່ ້ ໊ ໋ ໌') ] };
+  KBD.km = { punct:['។','៕','.',',','?'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('ក ខ គ ឃ ង ច ឆ ជ ឈ ញ ដ ឋ ឌ ឍ ណ ត ថ ទ ធ ន ប ផ ព ភ ម យ រ ល វ ស ហ ឡ អ') ] }],
+    extra:[ S_('ឥ ឦ ឧ ឩ ឪ ឫ ឬ ឭ ឮ ឯ ឰ ឱ ឲ ឳ'), S_('ា ិ ី ឹ ឺ ុ ូ ួ ើ ឿ ៀ េ ែ ៃ ោ ៅ ំ ះ ៈ ៉ ៊ ់ ៌ ៍ ័ ្') ] };
+  KBD.my = { punct:['၊','။'], variants:[{ id:'abc', label:'A-B-C order', rows:[ S_('က ခ ဂ ဃ င စ ဆ ဇ ဈ ဉ ည ဋ ဌ ဍ ဎ ဏ တ ထ ဒ ဓ န ပ ဖ ဗ ဘ မ ယ ရ လ ဝ သ ဟ ဠ အ') ] }], extra:[ S_('ဣ ဤ ဥ ဦ ဧ ဩ ဪ'), S_('ာ ါ ိ ီ ု ူ ေ ဲ ံ ့ း ် ျ ြ ွ ှ ္') ] };
+  // Ethiopic syllables: generated from the Unicode block, 8 orders per row
+  (function(){ const rows = []; for (let cp = 0x1200; cp < 0x1358; cp += 8){ const r = []; for (let k = 0; k < 8; k++){ const c = String.fromCodePoint(cp+k); if (/^\p{L}$/u.test(c)) r.push(c); } if (r.length) rows.push(r); }
+    KBD.am = { punct:['።','፣','፤','፡','፧'], variants:[{ id:'abc', label:'A-B-C order', rows:rows.map(r=>r) }] }; })();
+  // Japanese: kana
+  const hira = 'あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や ゆ よ ら り る れ ろ わ を ん ゃ ゅ ょ っ ぁ ぃ ぅ ぇ ぉ が ぎ ぐ げ ご ざ じ ず ぜ ぞ だ ぢ づ で ど ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ ー';
+  KBD.ja = { punct:['。','、','？','！','「','」','…'], variants:[ { id:'hira', label:'ひらがな', rows:[ S_(hira) ] }, { id:'kata', label:'カタカナ', rows:[ S_(hira.replace(/[\u3041-\u3096]/g, c=>String.fromCharCode(c.charCodeAt(0)+0x60))) ] } ],
+    note:'Kanji cannot be typed here: use your system Japanese input for them.' };
+  // Korean: jamo that join into syllables
+  KBD.ko = { punct:['.',',','?','!'], variants:[{ id:'jamo', label:'한글', rows:[ S_('ㄱ ㄲ ㄴ ㄷ ㄸ ㄹ ㅁ ㅂ ㅃ ㅅ ㅆ ㅇ ㅈ ㅉ ㅊ ㅋ ㅌ ㅍ ㅎ'), S_('ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅘ ㅙ ㅚ ㅛ ㅜ ㅝ ㅞ ㅟ ㅠ ㅡ ㅢ ㅣ') ] }], hangul:true };
+  // Chinese: hanzi need an input method; this one types pinyin with tone marks
+  const pyRows = [ S_('ā á ǎ à a ē é ě è e'), S_('ī í ǐ ì i ō ó ǒ ò o'), S_('ū ú ǔ ù u ǖ ǘ ǚ ǜ ü'), LATIN_AZ ];
+  KBD.zh = { cased:true, punct:['。','，','、','？','！','：','；','“','”','（','）'], variants:[{ id:'py', label:'Pinyin', rows:pyRows }], note:'Hanzi cannot be typed here: use your system Chinese input for them. This keyboard types pinyin with tone marks.' };
+  KBD.yue = { cased:true, punct:['。','，','、','？','！','：','；'], variants:[{ id:'jp', label:'Jyutping', rows:[ LATIN_AZ, S_('1 2 3 4 5 6') ] }], note:'Hanzi cannot be typed here: use your system Cantonese input for them.' };
+})();
+// Latin-script languages: their special letters, then a-z
+const LATIN_SPECIAL = {
+  af:'é è ê ë î ï ô û ŉ', sq:'ç ë', eu:'ñ ç ü', bs:'č ć đ š ž', hr:'č ć đ š ž', ca:'à è é í ò ó ú ç ï ü l·l', cs:'á č ď é ě í ň ó ř š ť ú ů ý ž', da:'æ ø å é', no:'æ ø å é',
+  nl:'é è ë ï ó ö ü ĳ', eo:'ĉ ĝ ĥ ĵ ŝ ŭ', et:'ä ö õ ü š ž', fi:'ä ö å š ž', sv:'ä ö å é', fr:'é è ê ë à â æ ç î ï ô œ ù û ü ÿ « »', gl:'á é í ó ú ñ ü', de:'ä ö ü ß',
+  ht:'è é ò à', ha:'ɓ ɗ ƙ ƴ ʼ', hu:'á é í ó ö ő ú ü ű', is:'á ð é í ó ú ý þ æ ö', ig:'ị ọ ụ ṅ ń á à é è í ì ó ò ú ù', ga:'á é í ó ú', it:'à è é ì ò ù', jv:'é è ê', la:'ā ē ī ō ū ă ĕ ĭ ŏ ŭ',
+  lv:'ā č ē ģ ī ķ ļ ņ š ū ž', lt:'ą č ę ė į š ų ū ž', lb:'ä ë é ə', mg:'ô ñ', mt:'ċ ġ ħ ż', mi:'ā ē ī ō ū', pl:'ą ć ę ł ń ó ś ź ż', pt:'á à â ã ç é ê í ó ô õ ú ü',
+  ro:'ă â î ș ț ş ţ', sm:'ā ē ī ō ū ʻ', sk:'á ä č ď é í ĺ ľ ň ó ô ŕ š ť ú ý ž', sl:'č š ž', st:'ô ê š', es:'á é í ó ú ü ñ ¿ ¡', tl:'ñ', tr:'ç ğ ı ö ş ü â î û', uz:'oʻ gʻ ʼ',
+  az:'ə ç ğ ı ö ş ü', cy:'â ê î ô û ŵ ŷ', yo:'á à ā é è ē ẹ í ì ī ó ò ō ọ ú ù ū ṣ ń ǹ', om:'ʼ', so:'ʼ', rw:'ʼ',
+  vi:'à á ả ã ạ ă ằ ắ ẳ ẵ ặ â ầ ấ ẩ ẫ ậ đ è é ẻ ẽ ẹ ê ề ế ể ễ ệ ì í ỉ ĩ ị ò ó ỏ õ ọ ô ồ ố ổ ỗ ộ ơ ờ ớ ở ỡ ợ ù ú ủ ũ ụ ư ừ ứ ử ữ ự ỳ ý ỷ ỹ ỵ'
+};
+const LATIN_UNIVERSAL = 'á à â ä ã å ā ă ą æ ç ć č ď đ é è ê ë ē ė ę ě ğ í ì î ï ī į ı ł ń ñ ň ó ò ô ö õ ø ō ő œ ŕ ř ś š ş ș ť ţ ț ú ù û ü ū ů ű ų ý ÿ ź ż ž ß þ ð ʼ ʻ ¿ ¡ « »';
+function vkbLayoutFor(code){
+  if (KBD[code]) return KBD[code];
+  const sp = LATIN_SPECIAL[code] ? S_(LATIN_SPECIAL[code]) : [];
+  const univ = S_(LATIN_UNIVERSAL);
+  const lay = { cased:true, punct:['.',',','?','!',':',';','-'], variants:[ { id:'sp', label: sp.length ? 'Letters' : 'Accents', rows:[ sp.length ? sp : univ, LATIN_AZ ] } ] };
+  if (sp.length) lay.variants.push({ id:'all', label:'All accents', rows:[ univ, LATIN_AZ ] });
+  return lay;
+}
+
+// ---- Korean syllable composer (typing jamo builds syllables) ----
+const HG = (function(){
+  const L = Array.from('ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'), V = Array.from('ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ');
+  const T = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const TC = { 'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ' };
+  const TS = {}; for (const k in TC) TS[TC[k]] = Array.from(k);
+  const VC = { 'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ' };
+  const VS = {}; for (const k in VC) VS[VC[k]] = Array.from(k);
+  const isSyl = c=>!!c && c.charCodeAt(0) >= 0xAC00 && c.charCodeAt(0) <= 0xD7A3;
+  const dec = c=>{ const i = c.charCodeAt(0) - 0xAC00; return [Math.floor(i/588), Math.floor((i%588)/28), i%28]; };
+  const com = (l,v,t)=>String.fromCharCode(0xAC00 + l*588 + v*28 + t);
+  return {
+    compose(before, j){
+      const last = before.slice(-1);
+      if (V.includes(j)){
+        if (isSyl(last)){
+          const [l,v,t] = dec(last);
+          if (t === 0){ const cv = VC[V[v]+j]; return cv ? { remove:1, text:com(l, V.indexOf(cv), 0) } : { remove:0, text:j }; }
+          const tj = T[t];
+          if (TS[tj]){ const nl = L.indexOf(TS[tj][1]); if (nl >= 0) return { remove:1, text:com(l, v, T.indexOf(TS[tj][0])) + com(nl, V.indexOf(j), 0) }; }
+          const nl = L.indexOf(tj); if (nl >= 0) return { remove:1, text:com(l, v, 0) + com(nl, V.indexOf(j), 0) };
+          return { remove:0, text:j };
+        }
+        if (L.includes(last)) return { remove:1, text:com(L.indexOf(last), V.indexOf(j), 0) };
+        if (VC[last+j]) return { remove:1, text:VC[last+j] };
+        return { remove:0, text:j };
+      }
+      if (isSyl(last)){
+        const [l,v,t] = dec(last);
+        if (t === 0){ const ti = T.indexOf(j); if (ti > 0) return { remove:1, text:com(l, v, ti) }; }
+        else { const c = TC[T[t]+j]; if (c) return { remove:1, text:com(l, v, T.indexOf(c)) }; }
+      }
+      return { remove:0, text:j };
+    },
+    back(before){
+      const last = before.slice(-1);
+      if (!isSyl(last)) return null;
+      const [l,v,t] = dec(last);
+      if (t) return { remove:1, text:com(l, v, TS[T[t]] ? T.indexOf(TS[T[t]][0]) : 0) };
+      if (VS[V[v]]) return { remove:1, text:com(l, V.indexOf(VS[V[v]][0]), 0) };
+      return { remove:1, text:L[l] };
+    }
+  };
+})();
+
+let VKB_OPEN = false, VKB_SHIFT = false, VKB_FIELD = null, VKB_TOUCHED = [];
+function vkbIsField(el){ return !!el && !el.readOnly && !el.disabled && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|url|email|tel|)$/i.test(el.type || ''))); }
+function vkbCurLang(){
+  if (VKB_LANG && LANGS[VKB_LANG]) return VKB_LANG;
+  const a = (typeof ACTIVE !== 'undefined' && ACTIVE[0] && LANGS[ACTIVE[0]]) ? ACTIVE[0] : 'ar';
+  return a;
+}
+function vkbQuiet(el){ try { if (el.inputMode !== 'none'){ el.inputMode = 'none'; VKB_TOUCHED.push(el); } } catch(e){} }   // no system keyboard on top of ours
+function vkbTarget(){
+  let el = VKB_FIELD;
+  if (!el || !el.isConnected || el.disabled){
+    el = document.querySelector('.overlay textarea, .overlay input.field') || document.querySelector('input.typein:not(:disabled)');
+    if (vkbIsField(el)){ VKB_FIELD = el; if (VKB_OPEN) vkbQuiet(el); } else el = null;
+  }
+  return el;
+}
+function vkbPress(str){
+  const el = vkbTarget(); if (!el){ toast('Tap a text box first'); return; }
+  const lay = vkbLayoutFor(vkbCurLang());
+  el.focus();
+  let a = el.selectionStart == null ? el.value.length : el.selectionStart, b = el.selectionEnd == null ? a : el.selectionEnd;
+  if (lay.hangul && a === b && str !== '\n' && str !== ' '){ const r = HG.compose(el.value.slice(0, a), str); el.setRangeText(r.text, a - r.remove, a, 'end'); }
+  else el.setRangeText(str, a, b, 'end');
+  el.dispatchEvent(new Event('input', { bubbles:true }));
+  if (VKB_SHIFT){ VKB_SHIFT = false; vkbRender(); }
+}
+function vkbBackspace(){
+  const el = vkbTarget(); if (!el){ toast('Tap a text box first'); return; }
+  const lay = vkbLayoutFor(vkbCurLang());
+  el.focus();
+  const a = el.selectionStart == null ? el.value.length : el.selectionStart, b = el.selectionEnd == null ? a : el.selectionEnd;
+  if (a !== b) el.setRangeText('', a, b, 'end');
+  else if (a > 0){
+    const r = lay.hangul ? HG.back(el.value.slice(0, a)) : null;
+    if (r) el.setRangeText(r.text, a - r.remove, a, 'end');
+    else { const chars = Array.from(el.value.slice(0, a)); const last = chars.pop(); el.setRangeText('', a - last.length, a, 'end'); }
+  }
+  el.dispatchEvent(new Event('input', { bubbles:true }));
+}
+function vkbEnter(){
+  const el = vkbTarget(); if (!el) return;
+  el.focus();
+  if (el.tagName === 'TEXTAREA') vkbPress('\n');
+  else el.dispatchEvent(new KeyboardEvent('keydown', { key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true }));
+}
+function vkbRender(){
+  const panel = document.getElementById('vkpanel'); if (!panel) return;
+  const code = vkbCurLang(), lay = vkbLayoutFor(code);
+  const vid = VKB_VAR[code] && lay.variants.some(v=>v.id === VKB_VAR[code]) ? VKB_VAR[code] : lay.variants[0].id;
+  const variant = lay.variants.find(v=>v.id === vid);
+  const mine = (typeof ACTIVE !== 'undefined' ? ACTIVE : []).filter(c=>LANGS[c]);
+  const opt = c=>`<option value="${c}"${c === code ? ' selected' : ''}>${esc(LANGS[c].name)}${LANGS[c].native && LANGS[c].native !== LANGS[c].name ? ' · ' + esc(LANGS[c].native) : ''}</option>`;
+  const all = Object.keys(LANGS).sort((x,y)=>LANGS[x].name.localeCompare(LANGS[y].name));
+  panel.innerHTML = `<div class="vkh"><select id="vkLang" aria-label="Keyboard language">${mine.length ? '<optgroup label="Your languages">' + mine.map(opt).join('') + '</optgroup>' : ''}<optgroup label="All languages">${all.map(opt).join('')}</optgroup></select><span id="vkVars" class="vkvars"></span><span style="flex:1"></span>${lay.cased ? `<button type="button" class="vkt${VKB_SHIFT ? ' on' : ''}" id="vkShift" title="Capital letter">⇧</button>` : ''}<button type="button" class="vkt" id="vkClose" title="Close keyboard">✕</button></div><div class="vkscroll" id="vkKeys"></div><div class="vkrow vkbot" id="vkBot"></div>${lay.note ? `<div class="vknote">${esc(lay.note)}</div>` : ''}`;
+  const sel = panel.querySelector('#vkLang');
+  sel.onchange = ()=>{ VKB_LANG = sel.value; saveLS(LS.vkbLang, VKB_LANG); VKB_SHIFT = false; vkbRender(); const t = vkbTarget(); if (t) t.focus(); };
+  const vars = panel.querySelector('#vkVars');
+  if (lay.variants.length > 1) lay.variants.forEach(v=>{
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'vkt' + (v.id === vid ? ' on' : ''); b.textContent = v.label;
+    b.onclick = ()=>{ VKB_VAR[code] = v.id; saveLS(LS.vkbVar, VKB_VAR); vkbRender(); };
+    vars.appendChild(b);
+  });
+  const sh = panel.querySelector('#vkShift'); if (sh){ sh.onmousedown = e=>e.preventDefault(); sh.onclick = ()=>{ VKB_SHIFT = !VKB_SHIFT; vkbRender(); }; }
+  panel.querySelector('#vkClose').onclick = ()=>vkbSet(false);
+  const keys = panel.querySelector('#vkKeys'); keys.className = 'vkscroll' + (lay.rtl ? ' rtl' : '');
+  const up = c=>{ if (!(VKB_SHIFT && lay.cased)) return c; const u = c.toUpperCase(); return u.length === c.length ? u : c; };
+  const mk = (ch, cls)=>{
+    const lab = up(ch), bt = document.createElement('button'); bt.type = 'button';
+    bt.className = 'vk' + (/^\p{M}$/u.test(ch) ? ' mark' : '') + (cls ? ' ' + cls : '');
+    bt.textContent = /^\p{M}$/u.test(ch) ? '\u25CC' + ch : lab;
+    bt.onmousedown = e=>e.preventDefault(); bt.onclick = ()=>vkbPress(lab); return bt;
+  };
+  const addRows = (rows, cls)=>rows.forEach(r=>{ if (!r.length) return; const d = document.createElement('div'); d.className = 'vkrow'; r.forEach(ch=>d.appendChild(mk(ch, cls))); keys.appendChild(d); });
+  addRows(variant.rows);
+  if (lay.extra) addRows(lay.extra, 'alt');
+  const bot = panel.querySelector('#vkBot');
+  (lay.punct || ['.',',','?','!']).forEach(ch=>bot.appendChild(mk(ch, 'alt')));
+  const sp = document.createElement('button'); sp.type = 'button'; sp.className = 'vk space'; sp.textContent = '␣'; sp.onmousedown = e=>e.preventDefault(); sp.onclick = ()=>vkbPress(' ');
+  const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'vk alt'; bk.textContent = '⌫'; bk.onmousedown = e=>e.preventDefault(); bk.onclick = vkbBackspace;
+  const en = document.createElement('button'); en.type = 'button'; en.className = 'vk alt'; en.textContent = '↵'; en.title = 'Enter / submit'; en.onmousedown = e=>e.preventDefault(); en.onclick = vkbEnter;
+  bot.appendChild(sp); bot.appendChild(bk); bot.appendChild(en);
+  vkbMeasure();
+}
+function vkbMeasure(){
+  const panel = document.getElementById('vkpanel'); if (!panel) return;
+  document.documentElement.style.setProperty('--vkbh', VKB_OPEN ? panel.offsetHeight + 'px' : '0px');
+}
+function vkbSet(on){
+  VKB_OPEN = !!on;
+  const panel = document.getElementById('vkpanel'), fab = document.getElementById('vkbFab');
+  if (!panel) return;
+  document.body.classList.toggle('vkb-open', VKB_OPEN);
+  panel.style.display = VKB_OPEN ? '' : 'none';
+  if (fab) fab.style.display = (VKB_OPEN || !VKB_FAB) ? 'none' : '';
+  if (VKB_OPEN){
+    vkbRender();
+    const t = vkbTarget();
+    if (t){ vkbQuiet(t); t.focus(); setTimeout(()=>{ try { t.scrollIntoView({ block:'center', behavior:'smooth' }); } catch(e){} }, 80); }
+  } else {
+    VKB_TOUCHED.forEach(el=>{ try { el.inputMode = ''; } catch(e){} }); VKB_TOUCHED = [];
+    vkbMeasure();
+  }
+}
+function vkbFabVisible(){ const fab = document.getElementById('vkbFab'); if (fab) fab.style.display = (VKB_OPEN || !VKB_FAB) ? 'none' : ''; }
+function vkbInit(){
+  if (document.getElementById('vkpanel')) return;
+  const panel = document.createElement('div'); panel.id = 'vkpanel'; panel.className = 'vkpanel'; panel.style.display = 'none'; document.body.appendChild(panel);
+  const fab = document.createElement('button'); fab.id = 'vkbFab'; fab.type = 'button'; fab.className = 'vkfab'; fab.textContent = '⌨'; fab.title = 'Keyboard for any language (Alt+K) — drag to move';
+  document.body.appendChild(fab);
+  const place = (x, y)=>{
+    const w = fab.offsetWidth || 48, h = fab.offsetHeight || 48;
+    x = Math.max(4, Math.min(window.innerWidth - w - 4, x)); y = Math.max(4, Math.min(window.innerHeight - h - 4, y));
+    fab.style.left = x + 'px'; fab.style.top = y + 'px'; fab.style.right = 'auto'; fab.style.bottom = 'auto';
+    return { x, y };
+  };
+  if (VKB_POS && typeof VKB_POS.x === 'number') place(VKB_POS.x, VKB_POS.y);
+  let drag = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  fab.addEventListener('mousedown', e=>e.preventDefault());
+  fab.addEventListener('pointerdown', e=>{ drag = true; moved = false; sx = e.clientX; sy = e.clientY; const r = fab.getBoundingClientRect(); ox = r.left; oy = r.top; try { fab.setPointerCapture(e.pointerId); } catch(_){} });
+  fab.addEventListener('pointermove', e=>{ if (!drag) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (!moved && Math.hypot(dx, dy) < 8) return; moved = true; place(ox + dx, oy + dy); });
+  fab.addEventListener('pointerup', e=>{ if (!drag) return; drag = false; if (moved){ const r = fab.getBoundingClientRect(); VKB_POS = { x:r.left, y:r.top }; saveLS(LS.vkbPos, VKB_POS); } else vkbSet(true); });
+  fab.addEventListener('pointercancel', ()=>{ drag = false; });
+  window.addEventListener('resize', ()=>{ if (VKB_POS && typeof VKB_POS.x === 'number') place(VKB_POS.x, VKB_POS.y); vkbMeasure(); });
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(()=>vkbMeasure()).observe(panel);
+  document.addEventListener('focusin', e=>{
+    const el = e.target; if (!vkbIsField(el)) return;
+    const changed = el !== VKB_FIELD; VKB_FIELD = el;
+    const dl = el.dataset && el.dataset.lang;
+    if (changed && dl && dl !== 'en' && LANGS[dl] && dl !== VKB_LANG){ VKB_LANG = dl; saveLS(LS.vkbLang, VKB_LANG); if (VKB_OPEN) vkbRender(); }
+    if (VKB_OPEN) vkbQuiet(el);
+  });
+  document.addEventListener('keydown', e=>{ if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyK'){ e.preventDefault(); vkbSet(!VKB_OPEN); } });
+  vkbFabVisible();
+}
+setTimeout(()=>{ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vkbInit); else vkbInit(); }, 0);
 
 /* ==================== NORMALIZATION ==================== */
 const AR_DIA = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
@@ -1416,6 +1768,12 @@ const LS = {
   stats:'arTrainer:stats',
   flags:'arTrainer:flags',
   tashkil:'arTrainer:tashkil',
+  pinyin:'arTrainer:pinyin',
+  readings:'arTrainer:readings',
+  vkbLang:'arTrainer:vkbLang',
+  vkbVar:'arTrainer:vkbVar',
+  vkbFab:'arTrainer:vkbFab',
+  vkbPos:'arTrainer:vkbPos',
   lib:'arTrainer:lib',
   langs:'arTrainer:langs',
   lastImp:'arTrainer:lastImportLang',
@@ -1435,6 +1793,12 @@ let STATS = loadLS(LS.stats, { xp:0, streak:0, lastDay:null, correct:0, total:0 
 let ATTEMPTS = loadLS(LS.attempts, []);
 let FLAGS = loadLS(LS.flags, {});
 let SHOW_TASHKIL = loadLS(LS.tashkil, true);
+let READ_ON = loadLS(LS.readings, null);                 // { lang:true }: show the transliteration under that language's word tiles
+if (!READ_ON || typeof READ_ON !== 'object'){ READ_ON = {}; if (loadLS(LS.pinyin, false)){ READ_ON.zh = true; READ_ON.yue = true; } }
+let VKB_LANG = loadLS(LS.vkbLang, '');
+let VKB_VAR = loadLS(LS.vkbVar, {});
+let VKB_FAB = loadLS(LS.vkbFab, true);
+let VKB_POS = loadLS(LS.vkbPos, null);
 let ACTIVE = loadLS(LS.langs, ['ar']);
 let LEVELS = loadLS(LS.levels, {});
 let INTRO_SEEN = loadLS(LS.intro, {});
@@ -1622,6 +1986,7 @@ function rebuild(){
       if (t && t !== raw) WORD_TASHKIL[raw] = t;
     }
   }
+  buildReadingIndex();
   fixLangPrefs();
   rebuildSeen();
 }
@@ -2885,7 +3250,7 @@ function openNoteEditor(o){
       </div>
       ${!sent && !ex ? `<div class="hint">Language</div><select class="field" id="nLang"><option value="en"${lang==='en'?' selected':''}>English</option>${codes.map(c=>`<option value="${c}"${c===lang?' selected':''}>${esc(LANGS[c].name)} — ${esc(LANGS[c].native)}</option>`).join('')}</select>` : ''}
       <div class="hint" style="margin-top:10px">Pattern</div>
-      <input class="field ${flc(lang)}" id="nPat" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input class="field ${flc(lang)}" data-lang="${lang}" id="nPat" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="sprev" id="sPrev" hidden></div>
       <div class="hint" id="nHintS" style="margin-top:6px" hidden><b>X X</b> = the same word twice (醒醒) · <b>X Y X Y</b> · <b>X 不 X</b> · <b>*</b> = any word · <b>[verb]</b> = a word whose note is tagged verb · … works like X · any other text = exactly that word. Then write what the shape does (emphasis, softening…).</div>
       <div class="hint" id="nHintW" style="margin-top:6px">Write … for the part of the word that changes: <b>ال…</b> starts with · <b>…ات</b> ends with · <b>…كتب…</b> contains · <b>ي…ون</b> both ends. No … = the whole word.</div>
@@ -4915,12 +5280,14 @@ function openTransEditor(s){
       <div class=\"sheet-actions\"><button class=\"btn btn-ghost\" id=\"trC\">Cancel</button><button class=\"btn btn-ghost\" id=\"trR\">Use library text</button><button class=\"btn btn-green\" id=\"trOk\">Save</button></div>`;
     const edTg = sh.querySelector('#edTg'), edTr = sh.querySelector('#edTr'), edEn = sh.querySelector('#edEn');
     edTg.value = s.target; if (edTr) edTr.value = s.transliteration || ''; edEn.value = enCur;
+    edTg.dataset.lang = s.lang;
     const box = sh.querySelector('#trSlots'), tas = [];
     slots.forEach(sl=>{
       const cur = ovrOf(s, sl.lang), d = document.createElement('div'); d.style.marginBottom = '10px';
       d.innerHTML = `<div class=\"hint\" style=\"margin-bottom:4px\">${esc(langName(sl.lang))} (${sl.role === 'side' ? 'side translation' : 'shown'})${cur !== null ? ' · edited' : ''}${sl.lib ? '' : ' · none in the library, write one'}</div>
         <textarea class=\"field ${flc(sl.lang)}\" dir=\"auto\" rows=\"2\"></textarea>`;
       const ta = d.querySelector('textarea'); ta.value = cur !== null ? cur : sl.lib; tas.push(ta);
+      ta.dataset.lang = sl.lang;
       box.appendChild(d);
     });
     sh.querySelector('#trC').onclick = close;
@@ -5604,7 +5971,16 @@ function renderLesson0(){
     tashB.textContent = '\u062A\u064E';
     tashB.onclick = ()=>{ SHOW_TASHKIL = !SHOW_TASHKIL; saveTashkil(); toast(SHOW_TASHKIL ? 'Tashkīl on' : 'Tashkīl off'); render(true); };
   }
-  const spkB = ttsBtn(ex); if (spkB) tools.appendChild(spkB); tools.appendChild(trB); tools.appendChild(addN); if (showN) tools.appendChild(showN); if (tashB) tools.appendChild(tashB); tools.appendChild(gradeB); tools.appendChild(flag);
+  let pyB = null;
+  if (hasReadings(ex.sent.lang)){                 // any language with a transliteration: show / hide it under the word tiles
+    const rl = ex.sent.lang, on = readOn(rl), zhy = rl === 'zh' || rl === 'yue';
+    pyB = document.createElement('button');
+    pyB.className = 'flagbtn notebtn pybtn' + (on ? ' on' : '');
+    pyB.title = (zhy ? 'Pinyin' : 'Transliteration') + ' under the tiles: ' + (on ? 'on' : 'off') + ' — tap to switch';
+    pyB.textContent = zhy ? '拼' : 'Tr';
+    pyB.onclick = ()=>{ setReadOn(rl, !readOn(rl)); toast(readOn(rl) ? 'Reading on' : 'Reading off'); render(true); };
+  }
+  const spkB = ttsBtn(ex); if (spkB) tools.appendChild(spkB); tools.appendChild(trB); tools.appendChild(addN); if (showN) tools.appendChild(showN); if (tashB) tools.appendChild(tashB); if (pyB) tools.appendChild(pyB); tools.appendChild(gradeB); tools.appendChild(flag);
   head.appendChild(tools);
   wrap.appendChild(head);
 
@@ -5656,7 +6032,7 @@ function buildBankUI(){
     state.answer.forEach((tok, i)=>{
       const c = document.createElement('button');
       c.className = 'chip flat ' + cls;
-      c.innerHTML = flHTML(displayWord(tok, aLang), aLang);
+      c.innerHTML = tileHTML(tok, aLang, c);
       if (!state.feedback){
         c.onclick = ()=>{
           for (let bi=0; bi<ex.bank.length; bi++){
@@ -5675,7 +6051,7 @@ function buildBankUI(){
   ex.bank.forEach((tok, i)=>{
     const c = document.createElement('button');
     c.className = 'chip ' + cls + (state.usedBank[i]?' used':'');
-    c.innerHTML = flHTML(displayWord(tok, aLang), aLang);
+    c.innerHTML = tileHTML(tok, aLang, c);
     c.onclick = ()=>{ state.usedBank[i] = true; state.answer.push(tok); render(true); };
     bank.appendChild(c);
   });
@@ -5693,6 +6069,8 @@ function buildTypeUI(){
   ta.dir = (state.ex && state.ex.kLang && LG(state.ex.kLang).rtl) ? 'rtl' : 'ltr';
   ta.value = state.answer || '';
   ta.disabled = !!state.feedback;
+  ta.dataset.lang = (state.ex && state.ex.kLang) || '';
+  if (VKB_OPEN) ta.inputMode = 'none';
   ta.oninput = ()=>{ state.answer = ta.value; syncFooter(); };
   ta.onkeydown = e=>{ if (e.key === 'Enter' && canSubmit() && !state.feedback) submit(); };
   box.appendChild(ta);
@@ -7383,7 +7761,7 @@ function renderSettings(){
   dt.querySelector('#expData').onclick = exportData;
   dt.querySelector('#impData').onclick = ()=>document.getElementById('dataInput').click();
   wrap.insertBefore(appearanceEl(), wrap.firstChild); wrap.insertBefore(customCssEl(), wrap.children[1]); wrap.insertBefore(funSettingsEl(), wrap.children[2]); wrap.insertBefore(introAgainEl(), wrap.children[3]); 
-  wrap.appendChild(tashkilSettingsEl()); wrap.appendChild(ttsSettingsEl()); wrap.appendChild(gradingSettingsEl()); wrap.appendChild(repeatSettingsEl()); wrap.appendChild(resumeSettingsEl()); wrap.appendChild(notesSettingsEl()); wrap.appendChild(uiSettingsEl()); wrap.appendChild(betaSettingsEl()); wrap.appendChild(introSettingsEl()); wrap.appendChild(debugSettingsEl());
+  wrap.appendChild(tashkilSettingsEl()); wrap.appendChild(readingKbSettingsEl()); wrap.appendChild(ttsSettingsEl()); wrap.appendChild(gradingSettingsEl()); wrap.appendChild(repeatSettingsEl()); wrap.appendChild(resumeSettingsEl()); wrap.appendChild(notesSettingsEl()); wrap.appendChild(uiSettingsEl()); wrap.appendChild(betaSettingsEl()); wrap.appendChild(introSettingsEl()); wrap.appendChild(debugSettingsEl());
   wrap.appendChild(dbg); wrap.appendChild(dt);
   accordionize(wrap);
   f.querySelector('#backBtn').onclick = ()=>{ state.screen = 'home'; render(); };
@@ -7607,7 +7985,7 @@ function uiTr(raw){
   }
   return null;
 }
-const UI_SKIP = '.fl,.chip,.choice,.cmp-text,.intro-en,.sidetr,.translit,.answerzone,.typein,.ntline,.npat,.ntext,.nv-note,.nview b,.code,textarea,script,style,[data-notr]';
+const UI_SKIP = '.vkpanel,.vkfab,.fl,.chip,.choice,.cmp-text,.intro-en,.sidetr,.translit,.answerzone,.typein,.ntline,.npat,.ntext,.nv-note,.nview b,.code,textarea,script,style,[data-notr]';
 const UI_ORIG = new WeakMap();
 function uiText(n){
   const cur = n.nodeValue; if (!cur || !cur.trim()) return;
@@ -7776,6 +8154,27 @@ function tashkilSettingsEl(){
   r.innerHTML = `<span class="cb${SHOW_TASHKIL ? ' on' : ''}">✓</span><div class="body"><div class="en">Tashkīl (vowel marks)</div><div class="hint" style="margin:2px 0 0">Show the vowel marks on Arabic text. The same switch is a button in every Arabic lesson.</div></div>`;
   r.onclick = ()=>{ SHOW_TASHKIL = !SHOW_TASHKIL; saveTashkil(); render(true); };
   d.appendChild(r);
+  return d;
+}
+function readingKbSettingsEl(){
+  const d = document.createElement('div');
+  d.innerHTML = '<div class="sectionhead">Reading under tiles · keyboard</div>';
+  const langs = langsPresent().map(x=>x.code).filter(c=>hasReadings(c));
+  if (!langs.length){
+    const h = document.createElement('div'); h.className = 'hint';
+    h.textContent = 'Readings (pinyin, transliteration) appear under word tiles for languages whose sentences have a transliteration with one piece per word (one syllable per character for Chinese).';
+    d.appendChild(h);
+  }
+  langs.forEach(c=>{
+    const r = document.createElement('div'); r.className = 'rowcb';
+    r.innerHTML = `<span class="cb${readOn(c) ? ' on' : ''}">✓</span><div class="body"><div class="en">${esc(LG(c).name)}: show the reading under the word tiles</div><div class="hint" style="margin:2px 0 0">The same switch (${c === 'zh' || c === 'yue' ? '拼' : 'Tr'}) is a button in the lesson.</div></div>`;
+    r.onclick = ()=>{ setReadOn(c, !readOn(c)); render(true); };
+    d.appendChild(r);
+  });
+  const k = document.createElement('div'); k.className = 'rowcb';
+  k.innerHTML = `<span class="cb${VKB_FAB ? ' on' : ''}">✓</span><div class="body"><div class="en">Keyboard button (⌨) on every screen</div><div class="hint" style="margin:2px 0 0">Opens an on-screen keyboard for any language. It types into the text box you last tapped. You can drag the button anywhere; Alt+K also opens it.</div></div>`;
+  k.onclick = ()=>{ VKB_FAB = !VKB_FAB; saveLS(LS.vkbFab, VKB_FAB); vkbFabVisible(); render(true); };
+  d.appendChild(k);
   return d;
 }
 function introAgainEl(){
@@ -8384,6 +8783,7 @@ function maybeTourLesson(){
     { sel:'[title="Add a note"]', t:'Write a note', d:'Attach your own note to a word or phrase of the sentence.' },
     { sel:'.notebtn[class*="nv-"]', t:'Show notes', d:'Choose how your notes appear inside sentences.' },
     { sel:'.tashbtn', t:'Vowel marks', d:'Show or hide vowel marks, for languages that have them.' },
+    { sel:'.pybtn', t:'Reading', d:'Show the transliteration (pinyin, romaji…) under each word tile, for any language that has one.' },
     { sel:'.tts-btn', t:'Listen', d:'Hear the sentence read aloud (set the voice in Settings → Text-to-speech).' }
   ]);
 }
